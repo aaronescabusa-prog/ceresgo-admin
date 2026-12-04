@@ -1,6 +1,4 @@
 const routeOptions = ['Tagbilaran – Carmen', 'Tagbilaran – Tubigon', 'Tagbilaran – Jagna', 'Tagbilaran – Ubay', 'Tagbilaran – Anda']
-const busOptions = ['BUS-024', 'BUS-031', 'BUS-018', 'BUS-042', 'BUS-027', 'BUS-036']
-const employeeOptions = ['Ramon Santos', 'Paolo Mendoza']
 const formatDate = (value) => value ? new Intl.DateTimeFormat('en-PH', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00`)) : '—'
 
 export const moduleConfigs = {
@@ -19,23 +17,25 @@ export const moduleConfigs = {
     },
     formValues: (row) => ({ ...row, stopsText: row.stops.join(', ') }),
   },
-  employees: {
-    title: 'Employee Management', description: 'Manage staff profiles and account access by assigned role.', addLabel: 'Add employee', idPrefix: 'EMP', dataKey: 'employees', filters: ['Active', 'On Leave', 'Inactive'], facets: [{ key: 'role', label: 'Role', options: ['Administrator', 'Conductor', 'Inspector'] }],
-    columns: [{ key: 'id', label: 'EMPLOYEE ID', strong: true }, { key: 'name', label: 'EMPLOYEE' }, { key: 'email', label: 'EMAIL' }, { key: 'phone', label: 'CONTACT' }, { key: 'role', label: 'ROLE' }, { key: 'registered', label: 'REGISTERED', render: formatDate }, { key: 'status', label: 'STATUS' }],
-    fields: [{ name: 'name', label: 'Full name', required: true }, { name: 'email', label: 'Email address', type: 'email', required: true }, { name: 'phone', label: 'Contact number', required: true }, { name: 'role', label: 'Assigned role', type: 'select', required: true, options: ['Administrator', 'Conductor', 'Inspector'] }, { name: 'registered', label: 'Date registered', type: 'date', required: true }, { name: 'status', label: 'Employment status', type: 'select', required: true, options: ['Active', 'On Leave', 'Inactive'] }],
+  users: {
+    title: 'User Accounts', description: 'Manage accounts and assign one of the two supported roles.', addLabel: 'Add user', idPrefix: 'USR', dataKey: 'users', filters: ['Active', 'Suspended'], facets: [{ key: 'role', label: 'Role', options: ['Administrator', 'User'] }],
+    columns: [{ key: 'id', label: 'USER ID', strong: true }, { key: 'name', label: 'NAME' }, { key: 'email', label: 'EMAIL' }, { key: 'role', label: 'ROLE' }, { key: 'registered', label: 'REGISTERED', render: formatDate }, { key: 'status', label: 'ACCOUNT STATUS' }],
+    fields: [{ name: 'name', label: 'Full name', required: true }, { name: 'email', label: 'Email address', type: 'email', required: true }, { name: 'role', label: 'Role', type: 'select', required: true, options: ['Administrator', 'User'] }, { name: 'registered', label: 'Date registered', type: 'date', required: true }, { name: 'status', label: 'Account status', type: 'select', required: true, options: ['Active', 'Suspended'] }],
   },
-  trips: {
-    title: 'Trip Management', description: 'Schedule service, assign fleet and conductors, and review trip history.', addLabel: 'Schedule trip', idPrefix: 'TRP', dataKey: 'trips', filters: ['Scheduled', 'Ongoing', 'Completed', 'Cancelled'], facets: [{ key: 'route', label: 'Route', options: routeOptions }],
-    columns: [{ key: 'id', label: 'TRIP ID', strong: true }, { key: 'route', label: 'ROUTE' }, { key: 'bus', label: 'BUS' }, { key: 'conductor', label: 'CONDUCTOR' }, { key: 'date', label: 'SERVICE DATE', render: formatDate }, { key: 'departure', label: 'DEPARTURE' }, { key: 'arrival', label: 'ARRIVAL' }, { key: 'status', label: 'STATUS' }],
-    fields: [{ name: 'route', label: 'Route', type: 'select', options: routeOptions, required: true }, { name: 'bus', label: 'Assigned bus', type: 'select', options: busOptions, required: true }, { name: 'conductor', label: 'Assigned conductor', type: 'select', options: employeeOptions, required: true }, { name: 'date', label: 'Service date', type: 'date', required: true }, { name: 'departure', label: 'Departure time', placeholder: '08:00 AM', required: true }, { name: 'arrival', label: 'Estimated arrival', placeholder: '09:25 AM', required: true }, { name: 'status', label: 'Trip status', type: 'select', options: ['Scheduled', 'Ongoing', 'Completed', 'Cancelled'], required: true }],
+  schedules: {
+    title: 'Schedule Management', description: 'Maintain planned departures and operating days for each route.', addLabel: 'Add schedule', idPrefix: 'SCH', dataKey: 'schedules', filters: ['Active', 'Inactive'], facets: [{ key: 'route', label: 'Route', options: routeOptions }],
+    columns: [{ key: 'id', label: 'SCHEDULE ID', strong: true }, { key: 'route', label: 'ROUTE' }, { key: 'departure', label: 'DEPARTURE' }, { key: 'operatingDays', label: 'OPERATING DAYS' }, { key: 'status', label: 'STATUS' }],
+    fields: [{ name: 'route', label: 'Route', type: 'select', options: routeOptions, required: true }, { name: 'departure', label: 'Departure time', type: 'time', required: true }, { name: 'operatingDays', label: 'Operating days', placeholder: 'Daily or Mon, Wed, Fri', required: true }, { name: 'status', label: 'Schedule status', type: 'select', options: ['Active', 'Inactive'], required: true }],
   },
-  tickets: {
-    title: 'Ticket Management', description: 'Review ticket transactions and fare collection summaries.', dataKey: 'tickets', filters: [], readOnly: true,
-    columns: [{ key: 'id', label: 'TICKET NUMBER', strong: true }, { key: 'trip', label: 'TRIP ID' }, { key: 'bus', label: 'BUS' }, { key: 'conductor', label: 'CONDUCTOR' }, { key: 'from', label: 'BOARDING' }, { key: 'to', label: 'DESTINATION' }, { key: 'category', label: 'CATEGORY' }, { key: 'amount', label: 'FARE', render: (value) => `₱ ${Number(value).toFixed(2)}` }, { key: 'time', label: 'TIME' }],
+  announcements: {
+    title: 'Announcements', description: 'Draft and publish service updates for users.', addLabel: 'Create announcement', idPrefix: 'ANN', dataKey: 'announcements', filters: ['Draft', 'Published', 'Archived'],
+    columns: [{ key: 'id', label: 'ID', strong: true }, { key: 'title', label: 'TITLE' }, { key: 'targetRole', label: 'AUDIENCE' }, { key: 'publishedAt', label: 'PUBLISHED' }, { key: 'status', label: 'STATUS' }],
+    fields: [{ name: 'title', label: 'Title', required: true }, { name: 'content', label: 'Message', type: 'textarea', required: true, wide: true }, { name: 'targetRole', label: 'Audience', type: 'select', options: ['All users', 'User', 'Administrator'], required: true }, { name: 'status', label: 'Status', type: 'select', options: ['Draft', 'Published', 'Archived'], required: true }],
   },
-  inspections: {
-    title: 'Inspection Management', description: 'Monitor inspection records, findings, and review status.', dataKey: 'inspections', filters: ['Submitted', 'Pending Review', 'Reviewed'], readOnly: true,
-    columns: [{ key: 'id', label: 'INSPECTION ID', strong: true }, { key: 'inspector', label: 'INSPECTOR' }, { key: 'bus', label: 'BUS' }, { key: 'trip', label: 'TRIP' }, { key: 'conductor', label: 'CONDUCTOR' }, { key: 'result', label: 'RESULT' }, { key: 'status', label: 'REVIEW STATUS' }],
+  communityReports: {
+    title: 'Community Reports', description: 'Review and moderate user-submitted bus sightings and seat reports.', dataKey: 'communityReports', filters: ['Pending Review', 'Visible', 'Hidden', 'Expired'], readOnly: true, moderatable: true,
+    columns: [{ key: 'id', label: 'REPORT ID', strong: true }, { key: 'type', label: 'TYPE' }, { key: 'bus', label: 'BUS' }, { key: 'reportedAt', label: 'REPORTED AT' }, { key: 'location', label: 'LOCATION' }, { key: 'seatAvailability', label: 'SEAT REPORT' }, { key: 'source', label: 'SOURCE' }, { key: 'status', label: 'MODERATION' }],
+    fields: [{ name: 'status', label: 'Moderation status', type: 'select', options: ['Pending Review', 'Visible', 'Hidden', 'Expired'], required: true }, { name: 'notes', label: 'Moderator notes', type: 'textarea', wide: true }],
   },
   activity: {
     title: 'Activity Logs', description: 'A traceable record of administrative actions across modules.', dataKey: 'activities', filters: [], readOnly: true,

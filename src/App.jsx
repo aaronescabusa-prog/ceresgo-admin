@@ -9,7 +9,6 @@ import './App.css'
 const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage'))
 const EntityManagementPage = lazy(() => import('./pages/EntityManagementPage'))
 const FareManagementPage = lazy(() => import('./pages/fares/FareManagementPage'))
-const TicketManagementPage = lazy(() => import('./pages/tickets/TicketManagementPage'))
 const ReportsPage = lazy(() => import('./pages/reports/ReportsPage'))
 const NotificationsPage = lazy(() => import('./pages/notifications/NotificationsPage'))
 const SettingsPage = lazy(() => import('./pages/settings/SettingsPage'))
@@ -33,13 +32,15 @@ export default function App() {
       <Route index element={<DashboardPage />} />
       <Route path="buses" element={<EntityManagementPage moduleKey="buses" />} />
       <Route path="routes" element={<EntityManagementPage moduleKey="routes" />} />
-      <Route path="routes/:recordId" element={<RecordDetailPage type="route" />} />
-      <Route path="employees" element={<EntityManagementPage moduleKey="employees" />} />
-      <Route path="trips" element={<EntityManagementPage moduleKey="trips" />} />
-      <Route path="trips/:recordId" element={<RecordDetailPage type="trip" />} />
+      <Route path="routes/:recordId" element={<RecordDetailPage />} />
+      <Route path="users" element={<EntityManagementPage moduleKey="users" />} />
+      <Route path="employees" element={<Navigate to="/users" replace />} />
+      <Route path="schedules" element={<EntityManagementPage moduleKey="schedules" />} />
+      <Route path="community-reports" element={<EntityManagementPage moduleKey="communityReports" />} />
+      <Route path="announcements" element={<EntityManagementPage moduleKey="announcements" />} />
+      <Route path="trips" element={<Navigate to="/schedules" replace />} />
+      <Route path="trips/:recordId" element={<Navigate to="/schedules" replace />} />
       <Route path="fares" element={<FareManagementPage />} />
-      <Route path="tickets" element={<TicketManagementPage />} />
-      <Route path="inspections" element={<EntityManagementPage moduleKey="inspections" />} />
       <Route path="reports" element={<ReportsPage />} />
       <Route path="notifications" element={<NotificationsPage />} />
       <Route path="activity-logs" element={<EntityManagementPage moduleKey="activity" />} />

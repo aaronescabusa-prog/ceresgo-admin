@@ -1,30 +1,20 @@
 import { createContext, useContext } from 'react'
 import { usePersistentState } from '../hooks/usePersistentState'
-import {
-  initialActivities,
-  initialBuses,
-  initialEmployees,
-  initialFareRules,
-  initialInspections,
-  initialNotifications,
-  initialRoutes,
-  initialTickets,
-  initialTrips,
-} from '../data/mockData'
+import { initialActivities, initialAnnouncements, initialBuses, initialCommunityReports, initialFareRules, initialNotifications, initialRoutes, initialSchedules, initialUsers } from '../data/mockData'
 
 const AdminDataContext = createContext(null)
 
 export function AdminDataProvider({ children }) {
   const [buses, setBuses] = usePersistentState('ceresgo.buses', initialBuses)
   const [routes, setRoutes] = usePersistentState('ceresgo.routes', initialRoutes)
-  const [employees, setEmployees] = usePersistentState('ceresgo.employees', initialEmployees)
-  const [trips, setTrips] = usePersistentState('ceresgo.trips', initialTrips)
-  const [tickets, setTickets] = usePersistentState('ceresgo.tickets', initialTickets)
+  const [users, setUsers] = usePersistentState('ceresgo.users', initialUsers)
+  const [announcements, setAnnouncements] = usePersistentState('ceresgo.announcements', initialAnnouncements)
+  const [communityReports, setCommunityReports] = usePersistentState('ceresgo.communityReports', initialCommunityReports)
+  const [schedules, setSchedules] = usePersistentState('ceresgo.schedules', initialSchedules)
   const [fareRules, setFareRules] = usePersistentState('ceresgo.fareRules', initialFareRules)
-  const [inspections, setInspections] = usePersistentState('ceresgo.inspections', initialInspections)
-  const [activities, setActivities] = usePersistentState('ceresgo.activities', initialActivities)
-  const [notifications, setNotifications] = usePersistentState('ceresgo.notifications', initialNotifications)
-  const value = { buses, setBuses, routes, setRoutes, employees, setEmployees, trips, setTrips, fareRules, setFareRules, tickets, setTickets, inspections, setInspections, activities, setActivities, notifications, setNotifications }
+  const [activities, setActivities] = usePersistentState('ceresgo.v1_2.activities', initialActivities)
+  const [notifications, setNotifications] = usePersistentState('ceresgo.v1_2.notifications', initialNotifications)
+  const value = { buses, setBuses, routes, setRoutes, users, setUsers, announcements, setAnnouncements, communityReports, setCommunityReports, schedules, setSchedules, fareRules, setFareRules, activities, setActivities, notifications, setNotifications }
 
   return <AdminDataContext.Provider value={value}>{children}</AdminDataContext.Provider>
 }

@@ -13,14 +13,14 @@ export default function AdminLayout() {
   const [search, setSearch] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
-  const { notifications, buses, routes, employees, trips } = useAdminData()
+  const { notifications, buses, routes, users, schedules } = useAdminData()
   const { logout } = useAuth()
   const [profile] = usePersistentState('ceresgo.adminProfile', { name: 'Juan Reyes', email: 'juan.reyes@example.test', phone: '+63 918 555 0971', title: 'System Administrator' })
   const initials = profile.name.split(' ').map((part) => part[0]).slice(0, 2).join('')
   const location = useLocation()
   const navigate = useNavigate()
   const current = adminNavGroups.flatMap((group) => group.items).find((item) => item.path === location.pathname)
-  const pageTitle = current?.label ?? (location.pathname.startsWith('/routes/') ? 'Route details' : location.pathname.startsWith('/trips/') ? 'Trip details' : 'Dashboard')
+  const pageTitle = current?.label ?? (location.pathname.startsWith('/routes/') ? 'Route details' : 'Dashboard')
   const unread = notifications.filter((notification) => !notification.read).length
   const results = useMemo(() => {
     if (!search.trim()) return []
@@ -29,11 +29,11 @@ export default function AdminLayout() {
     const records = [
       ...buses.filter((item) => `${item.id} ${item.plate} ${item.model}`.toLowerCase().includes(needle)).map((item) => ({ label: item.id, description: `${item.plate} · Bus`, path: '/buses' })),
       ...routes.filter((item) => `${item.id} ${item.name}`.toLowerCase().includes(needle)).map((item) => ({ label: item.name, description: `${item.id} · Route`, path: `/routes/${item.id}` })),
-      ...employees.filter((item) => `${item.name} ${item.email}`.toLowerCase().includes(needle)).map((item) => ({ label: item.name, description: `${item.id} · Employee`, path: '/employees' })),
-      ...trips.filter((item) => `${item.id} ${item.route}`.toLowerCase().includes(needle)).map((item) => ({ label: item.id, description: `${item.route} · Trip`, path: `/trips/${item.id}` })),
+      ...users.filter((item) => `${item.name} ${item.email}`.toLowerCase().includes(needle)).map((item) => ({ label: item.name, description: `${item.id} · User`, path: '/users' })),
+      ...schedules.filter((item) => `${item.id} ${item.route}`.toLowerCase().includes(needle)).map((item) => ({ label: item.id, description: `${item.route} · Schedule`, path: '/schedules' })),
     ]
     return [...links, ...records].slice(0, 7)
-  }, [search, buses, routes, employees, trips])
+  }, [search, buses, routes, users, schedules])
 
   function chooseResult(path) { navigate(path); setSearch(''); setSearchOpen(false); setMobileOpen(false) }
 
