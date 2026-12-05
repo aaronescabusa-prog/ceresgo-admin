@@ -21,7 +21,7 @@ npm run dev
 
 ## Administrator modules
 
-Dashboard, bus management, route management, user accounts, schedule management, fare configuration, community report moderation, announcements, reports and analytics, notifications, activity logs, and settings. The sign-in screen is mock authentication for the UI demo.
+Dashboard, Bohol road map, bus management, route management, user accounts, schedule management, fare configuration, community report moderation, announcements, reports and analytics, notifications, activity logs, and settings. The sign-in screen is mock authentication for the UI demo.
 
 Forms and changes use browser local storage only. They do not create backend transactions. Operational examples—including routes, schedules, buses, community sightings, and fare amounts—are illustrative data and must be verified with authorized sources before operational use. Community reports are separate from official GPS data. Ticketing, fare collection, and inspection workflows are outside v1.2 scope.
 

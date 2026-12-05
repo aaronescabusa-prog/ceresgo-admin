@@ -1,7 +1,7 @@
-import { Activity, BadgeDollarSign, Bell, BusFront, LayoutDashboard, Megaphone, Route, Settings, Users, ChartNoAxesCombined, CalendarDays, MessageSquareWarning } from 'lucide-react'
+import { Activity, BadgeDollarSign, Bell, BusFront, LayoutDashboard, Map, Megaphone, Route, Settings, Users, ChartNoAxesCombined, CalendarDays, MessageSquareWarning } from 'lucide-react'
 
 export const adminNavGroups = [
-  { label: 'OVERVIEW', items: [{ label: 'Dashboard', path: '/', icon: LayoutDashboard }] },
+  { label: 'OVERVIEW', items: [{ label: 'Dashboard', path: '/', icon: LayoutDashboard }, { label: 'Bohol Map', path: '/map', icon: Map }] },
   { label: 'OPERATIONS', items: [
     { label: 'Bus Management', path: '/buses', icon: BusFront },
     { label: 'Route Management', path: '/routes', icon: Route },

@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useEffect } from 'react'
 import { usePersistentState } from '../hooks/usePersistentState'
 import { initialActivities, initialAnnouncements, initialBuses, initialCommunityReports, initialFareRules, initialNotifications, initialRoutes, initialSchedules, initialUsers } from '../data/mockData'
 
@@ -14,6 +14,15 @@ export function AdminDataProvider({ children }) {
   const [fareRules, setFareRules] = usePersistentState('ceresgo.fareRules', initialFareRules)
   const [activities, setActivities] = usePersistentState('ceresgo.v1_2.activities', initialActivities)
   const [notifications, setNotifications] = usePersistentState('ceresgo.v1_2.notifications', initialNotifications)
+
+  useEffect(() => {
+    if (buses.some((bus) => bus.type === 'Ordinary')) {
+      setBuses(buses.map((bus) => bus.type === 'Ordinary'
+        ? { ...bus, type: 'Non-air-conditioned' }
+        : bus))
+    }
+  }, [buses, setBuses])
+
   const value = { buses, setBuses, routes, setRoutes, users, setUsers, announcements, setAnnouncements, communityReports, setCommunityReports, schedules, setSchedules, fareRules, setFareRules, activities, setActivities, notifications, setNotifications }
 
   return <AdminDataContext.Provider value={value}>{children}</AdminDataContext.Provider>

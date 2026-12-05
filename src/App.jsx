@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from './services/AuthContext'
 import './App.css'
 
 const DashboardPage = lazy(() => import('./pages/dashboard/DashboardPage'))
+const BoholMapPage = lazy(() => import('./pages/map/BoholMapPage'))
 const EntityManagementPage = lazy(() => import('./pages/EntityManagementPage'))
 const FareManagementPage = lazy(() => import('./pages/fares/FareManagementPage'))
 const ReportsPage = lazy(() => import('./pages/reports/ReportsPage'))
@@ -30,6 +31,7 @@ export default function App() {
     <Route path="/login" element={<LoginPage />} />
     <Route path="/" element={<RequireAdmin><AdminLayout /></RequireAdmin>}>
       <Route index element={<DashboardPage />} />
+      <Route path="map" element={<BoholMapPage />} />
       <Route path="buses" element={<EntityManagementPage moduleKey="buses" />} />
       <Route path="routes" element={<EntityManagementPage moduleKey="routes" />} />
       <Route path="routes/:recordId" element={<RecordDetailPage />} />

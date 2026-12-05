@@ -1,10 +1,10 @@
 export const initialBuses = [
   { id: 'BUS-024', plate: 'BOH 4821', model: 'Higer KLQ6119', capacity: 48, type: 'Air-conditioned', registration: '2027-06-14', status: 'Available' },
   { id: 'BUS-031', plate: 'BOH 7750', model: 'Yutong ZK6122', capacity: 48, type: 'Air-conditioned', registration: '2027-09-02', status: 'Assigned' },
-  { id: 'BUS-018', plate: 'BOH 2194', model: 'Hino RK8J', capacity: 44, type: 'Ordinary', registration: '2027-02-18', status: 'Available' },
+  { id: 'BUS-018', plate: 'BOH 2194', model: 'Hino RK8J', capacity: 44, type: 'Non-air-conditioned', registration: '2027-02-18', status: 'Available' },
   { id: 'BUS-042', plate: 'BOH 9012', model: 'Higer KLQ6119', capacity: 48, type: 'Air-conditioned', registration: '2028-05-30', status: 'Under Maintenance' },
   { id: 'BUS-011', plate: 'BOH 4408', model: 'Yutong ZK6122', capacity: 48, type: 'Air-conditioned', registration: '2026-12-09', status: 'Inactive' },
-  { id: 'BUS-027', plate: 'BOH 6583', model: 'Hino RK8J', capacity: 44, type: 'Ordinary', registration: '2027-08-21', status: 'Available' },
+  { id: 'BUS-027', plate: 'BOH 6583', model: 'Hino RK8J', capacity: 44, type: 'Non-air-conditioned', registration: '2027-08-21', status: 'Available' },
   { id: 'BUS-036', plate: 'BOH 8105', model: 'Higer KLQ6119', capacity: 48, type: 'Air-conditioned', registration: '2028-01-11', status: 'Assigned' },
 ]
 
